@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+.ms-slider {
+    width: 250px;
+    height: 180px;
+    top: 27%; 
+    left:  calc(50% - 125px);
+    transform-style: preserve-3d;
+     transform: perspective(1000px) rotateX(0deg);
+
+    /* INI KUNCINYA */
+    
+}
+
+.ms-slider .ms-item {
+    transform: 
+        rotateX(calc( (var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+        translateZ(240px);
+
+}
